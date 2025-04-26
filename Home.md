@@ -36,7 +36,7 @@ See: [System Configuration](./system_configuration.md)
 See: [User Interface and Desktop Environment](./ui_desktop_environment.md)
 
 - System info: `neofetch`
-- Editor setup: `neovim` with NVChad
+- Editor setup: `neovim` with NVChad, Wayland fix, environment variable config
 - RGB and peripheral control: `openrazer-daemon`, `polychromatic`
 - Wayland/Electron/Brave Ozone compatibility flags
 
