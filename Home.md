@@ -11,12 +11,11 @@ This wiki documents the configurations, optimizations, and customizations applie
 2. [User Interface and Desktop Environment](#user-interface-and-desktop-environment)
 3. [Gaming and Performance Optimization](#gaming-and-performance-optimization)
 4. [Networking and Communication](#networking-and-communication)
-5. [Development Tools](#development-tools)
-6. [System Services and Security](#system-services-and-security)
-7. [Power Management](#power-management)
-8. [Useful Packages](#useful-packages)
-9. [Philosophy](#philosophy)
-10. [Repository Structure](#repository-structure)
+5. [System Services and Security](#system-services-and-security)
+6. [Power Management](#power-management)
+7. [Useful Packages](#useful-packages)
+8. [Philosophy](#philosophy)
+9. [Repository Structure](#repository-structure)
 
 ---
 
@@ -66,15 +65,6 @@ See: [Networking and Communication](./networking_communication.md)
 
 ---
 
-## Development Tools
-
-See: [Development Tools](./development_tools.md)
-
-- Java runtime: `jdk21-temurin`
-- Diff utility: `kompare`
-
----
-
 ## System Services and Security
 
 See: [System Services and Security](./system_services_security.md)
@@ -100,6 +90,8 @@ See: [Useful Packages](./useful_packages.md)
 
 - Screenshot utility: `flameshot`
 - Archiving: `7zip`, `unrar`
+- Java runtime: `jdk21-temurin`
+- Diff utility: `kompare`
 - Miscellaneous CLI tools and helpers
 
 ---
