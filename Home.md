@@ -14,8 +14,8 @@ This wiki documents the configurations, optimizations, and customizations applie
 5. [System Services and Security](#system-services-and-security)
 6. [Power Management](#power-management)
 7. [Useful Packages](#useful-packages)
-8. [Philosophy](#philosophy)
-9. [Repository Structure](#repository-structure)
+8. [Repository Structure](#repository-structure)
+9. [Philosophy](#philosophy)
 
 ---
 
@@ -96,17 +96,6 @@ See: [Useful Packages](./useful_packages.md)
 
 ---
 
-## Philosophy
-
-This system configuration adheres to the following principles:
-
-- Minimalist system footprint with no redundant daemons or services
-- Performance-conscious settings tailored for gaming and multimedia workloads
-- Full reproducibility of configuration via `chezmoi`
-- Explicit documentation of changes for ease of future maintenance
-
----
-
 ## Repository Structure
 
 | Path                                             | Description                                           |
@@ -132,4 +121,17 @@ This system configuration adheres to the following principles:
 
 ---
 
+## Philosophy
+
+This system configuration adheres to the following principles:
+
+- Minimalist system footprint with no redundant daemons or services
+- Performance-conscious settings tailored for gaming and multimedia workloads
+- Full reproducibility of configuration via `chezmoi`
+- Explicit documentation of changes for ease of future maintenance
+
+---
+
 For complete configuration files, visit the [main dotfiles repository](https://github.com/Ankow99/dotfiles).
+
+---
