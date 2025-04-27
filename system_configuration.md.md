@@ -117,7 +117,7 @@ Add the -u/--uninstalled switch to limit the action of paccache to uninstalled p
 
 See `paccache -h` for more options.
 
-> **Tip:** You can create a [hook](https://wiki.archlinux.org/title/Pacman#Hooks) to run this automatically after every pacman transaction, alternatively, install [paccache-hook<sup>AUR</sup>](https://aur.archlinux.org/packages/paccache-hook/) and [yaycache-hook<sup>AUR</sup>](https://aur.archlinux.org/packages/yaycache-hook/).
+> **Tip:** You can create a [hook](https://wiki.archlinux.org/title/Pacman#Hooks) to run this automatically after every pacman transaction, alternatively, install [`paccache-hook`](https://aur.archlinux.org/packages/paccache-hook/)<sup>AUR</sup> and [`yaycache-hook`](https://aur.archlinux.org/packages/yaycache-hook/)<sup>AUR</sup>.
 
 ### 3.1. Pacman cache hook
 
@@ -235,7 +235,13 @@ NAME       ALGORITHM DISKSIZE  DATA  COMPR  TOTAL STREAMS MOUNTPOINT
 <a name="kernel"></a>
 ## 5. Additional kernel installation
 
+[Arch Linux](https://wiki.archlinux.org/title/Arch_Linux) is based on the Linux kernel. There are various alternative Linux kernels available for Arch Linux in addition to the latest stable kernel.
 
+* Zen Kernel — Result of a collaborative effort of kernel hackers to provide the best Linux kernel possible for everyday systems. For more details see [FAQ](https://github.com/zen-kernel/zen-kernel/wiki/FAQ) and [Detailed Feature List](https://github.com/zen-kernel/zen-kernel/wiki/Detailed-Feature-List).
+https://github.com/zen-kernel/zen-kernel || [`linux-zen`](https://archlinux.org/packages/?name=linux-zen)
+
+* CachyOS Kernel — The Linux SCHED-EXT + BORE + Cachy Sauce Kernel by CachyOS with other patches and improvements kernel and modules
+https://github.com/CachyOS/linux-cachyos || [`linux-cachyos`](https://aur.archlinux.org/packages/linux-cachyos/)<sup>AUR</sup>
 
 ---
 <a name="shell"></a>
