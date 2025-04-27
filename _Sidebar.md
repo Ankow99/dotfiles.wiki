@@ -24,9 +24,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;1.3.1. [Pacman cache hook](system_configuration.md#31-pacman-cache-hook)  
 &nbsp;&nbsp;&nbsp;&nbsp;1.3.2. [AUR helper (yay) cache hook](system_configuration.md#32-aur-helper-yay-cache-hook)  
 
-&nbsp;&nbsp;1.4. [RAM compressed block device configuration](system_configuration.md#zram)  
+&nbsp;&nbsp;1.4. [RAM compressed block device](system_configuration.md#zram)  
 
-&nbsp;&nbsp;1.5. [Additional kernel installation and boot parameters](system_configuration.md#kernel)  
+&nbsp;&nbsp;1.5. [Additional kernel installation](system_configuration.md#kernel)  
 
 </details>
 
