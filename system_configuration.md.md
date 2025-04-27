@@ -28,11 +28,11 @@ We make sure we have the `base-devel` package group installed.
 # makepkg -si
 ```
 
-### 1.2. Makepkg Optimization:
+### 1.2. Makepkg optimization:
 
 The `makepkg` build system allows configuration for faster and leaner package builds. These optimizations are particularly beneficial on personal systems where build-time performance is prioritized over extensive debugging or maximum binary optimization.
 
-#### 1.2.1. Parallel Compilation:
+#### 1.2.1. Parallel compilation:
 
 The [make](https://archlinux.org/packages/?name=make) build system uses the MAKEFLAGS environment variable to specify additional options for make. The variable can also be set in the `/etc/makepkg.conf` file.
 
