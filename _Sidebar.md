@@ -1,7 +1,7 @@
 ## Ankow's Arch Linux System Configuration
 
 ### Home
-- [Ankow's Arch Linux System Configuration](Home)
+- [Beginning](Home)
 
 ### Table of Contents
 
