@@ -26,7 +26,8 @@ See: [System Configuration](./system_configuration.md)
 - AUR helper and makepkg configuration: `yay`, `/etc/makepkg.conf` configuration
 - Package manager configuration: `/etc/pacman.conf` configuration
 - Cache hooks: `paccache-hook`, `yaycache-hook`
-- Additional kernel installation and boot parameters: `linux-zen`, `linux-cachyos`
+- RAM compressed block device configuration: `zram-generator`
+- Additional kernel installation: `linux-zen`, `linux-cachyos`
 - Shell and prompt configuration: `zsh`, `bash`, `.p10k.zsh`
 
 ---
