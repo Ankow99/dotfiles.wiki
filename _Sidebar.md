@@ -24,7 +24,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;1.3.1. [Pacman cache hook](system_configuration.md#31-pacman-cache-hook)  
 &nbsp;&nbsp;&nbsp;&nbsp;1.3.2. [AUR helper (yay) cache hook](system_configuration.md#32-aur-helper-yay-cache-hook)  
 
-&nbsp;&nbsp;1.4. [RAM compressed block device](system_configuration.md#zram)  
+&nbsp;&nbsp;1.4. [Compressed RAM block device](system_configuration.md#zram)  
 &nbsp;&nbsp;&nbsp;&nbsp;1.4.1. [Creating zram device](system_configuration.md#41-creating-zram-device)  
 &nbsp;&nbsp;&nbsp;&nbsp;1.4.2. [Setting sysctl swappiness](system_configuration.md#42-setting-sysctl-swappiness)  
 &nbsp;&nbsp;&nbsp;&nbsp;1.4.3. [Checking zram as swap status](system_configuration.md#43-checking-zram-as-swap-status)  
