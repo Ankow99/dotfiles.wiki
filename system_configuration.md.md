@@ -133,7 +133,7 @@ The configuration is stored in `/etc/yaycache-hook.conf`.
 
 ---
 <a name="zram"></a>
-## 4. RAM compressed block device configuration
+## 4. Compressed RAM block device configuration
 
 [zram](https://docs.kernel.org/admin-guide/blockdev/zram.html), formerly called compcache, is a Linux kernel module for creating a compressed block device in RAM, i.e. a RAM disk with on-the-fly disk compression. The block device created with zram can then be used for swap or as a general-purpose RAM disk. The two most common uses for zram are for the storage of temporary files (`/tmp`) and as a swap device. Initially, zram had only the latter function, hence the original name "compcache" ("compressed cache").
 
