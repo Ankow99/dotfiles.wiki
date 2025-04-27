@@ -1,13 +1,13 @@
 # System Configuration
 
-This section documents the foundational configurations that ensure a stable, performant, and reproducible Arch Linux environment. It encompasses package management, shell customization, environment variables, kernel installation, and bootloader setup.
+This section includes efficient package management, optimization of the makepkg build process, automated cache maintenance, deployment of RAM-compressed block devices using zram for enhanced memory management, installation of alternative kernels, and advanced shell and prompt customization. Each section is designed to maximize system efficiency, minimize maintenance overhead, and ensure optimal performance across a variety of hardware profiles.
 
 ## Table of Contents
 
 1. [AUR helper and makepkg configuration](#aur-helper-makepkg)
 2. [Package manager configuration](#package-manager)
 3. [Cache hooks](#cache-hooks)
-4. [RAM compressed block device configuration](#zram)
+4. [Compressed RAM block device configuration](#zram)
 4. [Additional kernel installation](#kernel)
 5. [Shell and prompt configuration](#shell)
 
@@ -170,7 +170,7 @@ swap-priority = 1000
 * use `lz4` for ≥24GB systems with an iGPU
 
 `swap-priority` controls the relative swap priority, a value between -1 and 32767. Higher numbers indicate higher priority.
-If unset, 100 is used. If you have more than one swap file or swap partition you should ensure any disk swap has a lower priority value (0 to 32767) so that zram is used first. This makes zram the preferred swap. The system will use swap areas of higher priority before using swap areas of lower priority. For example, if you have a faster disk and a slower disk, assign a higher priority to the swap area located on the fastest device. Priorities can be assigned in [etc/fstab](https://wiki.archlinux.org/title/Fstab) via the pri parameter:
+If unset, 100 is used. If you have more than one swap file or swap partition you should ensure any disk swap has a lower priority value (0 to 32767) so that zram is used first. This makes zram the preferred swap. The system will use swap areas of higher priority before using swap areas of lower priority. For example, if you have a faster disk and a slower disk, assign a higher priority to the swap area located on the fastest device. Priorities can be assigned in [etc/fstab](https://wiki.archlinux.org/title/Fstab) via the `pri` parameter:
 
 ```ini
 UUID=f9fe0b69-a280-415d-a03a-a32752370dee none swap defaults,pri=100 0 0
@@ -233,9 +233,14 @@ NAME       ALGORITHM DISKSIZE  DATA  COMPR  TOTAL STREAMS MOUNTPOINT
 
 ---
 <a name="kernel"></a>
-## 5. Additional kernel installation and boot parameters
+## 5. Additional kernel installation
 
 
 
 ---
+<a name="shell"></a>
+## 6. Shell and prompt configuration
 
+
+
+---
