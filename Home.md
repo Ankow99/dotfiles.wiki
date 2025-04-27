@@ -18,20 +18,20 @@ This wiki documents the configurations, optimizations, and customizations applie
 9. [Philosophy](#philosophy)
 
 ---
-
-## System Configuration
+<a name="system-configuration"></a>
+## 1. System Configuration:
 
 See: [System Configuration](./system_configuration.md)
 
-- AUR helper: `yay`
-- Package manager: `pacman` configuration, `makepkg` debug flag disable
+- AUR helper and makepkg configuration: `yay`, `/etc/makepkg.conf` configuration
+- Package manager configuration: `/etc/pacman.conf` configuration
 - Cache hooks: `paccache-hook`, `yaycache-hook`
 - Additional kernel installation and boot parameters: `linux-zen`, `linux-cachyos`
 - Shell and prompt configuration: `zsh`, `bash`, `.p10k.zsh`
 
 ---
-
-## User Interface and Desktop Environment
+<a name="user-interface-and-desktop-environment"></a>
+## 2. User Interface and Desktop Environment:
 
 See: [User Interface and Desktop Environment](./ui_desktop_environment.md)
 
@@ -41,8 +41,8 @@ See: [User Interface and Desktop Environment](./ui_desktop_environment.md)
 - Wayland/Electron/Brave Ozone compatibility flags
 
 ---
-
-## Gaming and Performance Optimization
+<a name="gaming-and-performance-optimization"></a>
+## 3. Gaming and Performance Optimization:
 
 See: [Gaming and Performance Optimization](./gaming_performance.md)
 
@@ -55,8 +55,8 @@ See: [Gaming and Performance Optimization](./gaming_performance.md)
 - Fixes: `lib32-libcanberra` for Steam Remote Play
 
 ---
-
-## Networking and Communication
+<a name="networking-and-communication"></a>
+## 4. Networking and Communication:
 
 See: [Networking and Communication](./networking_communication.md)
 
@@ -64,8 +64,8 @@ See: [Networking and Communication](./networking_communication.md)
 - VPN: `zerotier-one`, systemd service configuration
 
 ---
-
-## System Services and Security
+<a name="system-services-and-security"></a>
+## 5. System Services and Security:
 
 See: [System Services and Security](./system_services_security.md)
 
@@ -73,8 +73,8 @@ See: [System Services and Security](./system_services_security.md)
 - Bluetooth service enablement via systemd
 
 ---
-
-## Power Management
+<a name="power-management"></a>
+## 6. Power Management:
 
 See: [Power Management](./power_management.md)
 
@@ -83,8 +83,8 @@ See: [Power Management](./power_management.md)
 - Global autosuspend kernel parameter: `usbcore.autosuspend=-1`
 
 ---
-
-## Useful Packages
+<a name="useful-packages"></a>
+## 7. Useful Packages:
 
 See: [Useful Packages](./useful_packages.md)
 
@@ -95,8 +95,8 @@ See: [Useful Packages](./useful_packages.md)
 - Miscellaneous CLI tools and helpers
 
 ---
-
-## Repository Structure
+<a name="repository-structure"></a>
+## 8. Repository Structure:
 
 | Path                                                | Description                                           |
 |-----------------------------------------------------|-------------------------------------------------------|
@@ -153,8 +153,8 @@ See: [Useful Packages](./useful_packages.md)
 
 
 ---
-
-## Philosophy
+<a name="philosophy"></a>
+## 9. Philosophy:
 
 This system configuration adheres to the following principles:
 
