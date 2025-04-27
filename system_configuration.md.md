@@ -22,8 +22,8 @@ building with makepkg:
 
 We make sure we have the `base-devel` package group installed.
 
-```sh
-# sudo pacman -S --needed git base-devel
+```
+# pacman -S --needed git base-devel
 # git clone https://aur.archlinux.org/yay.git
 # cd yay
 # makepkg -si
@@ -99,19 +99,19 @@ However, it is necessary to deliberately clean up the cache periodically to prev
 
 The [paccache(8)](https://man.archlinux.org/man/paccache.8) script, provided within the [pacman-contrib](https://archlinux.org/packages/?name=pacman-contrib) package, deletes all cached versions of installed and uninstalled packages, except for the most recent three, by default:
 
-```sh
+```
 # paccache -r
 ```
 
 You can also define how many recent versions you want to keep. To retain only one past version use:
 
-```sh
+```
 # paccache -rk1
 ```
 
 Add the -u/--uninstalled switch to limit the action of paccache to uninstalled packages. For example to remove all cached versions of uninstalled packages, use the following:
 
-```sh
+```
 # paccache -ruk0
 ```
 
@@ -135,7 +135,101 @@ The configuration is stored in `/etc/yaycache-hook.conf`.
 <a name="zram"></a>
 ## 4. RAM compressed block device configuration
 
+[zram](https://docs.kernel.org/admin-guide/blockdev/zram.html), formerly called compcache, is a Linux kernel module for creating a compressed block device in RAM, i.e. a RAM disk with on-the-fly disk compression. The block device created with zram can then be used for swap or as a general-purpose RAM disk. The two most common uses for zram are for the storage of temporary files (`/tmp`) and as a swap device. Initially, zram had only the latter function, hence the original name "compcache" ("compressed cache").
 
+Initially the created zram block device does not reserve or use any RAM. Only as files need or want to be swapped out, they will be compressed and moved into the zram block device. The zram block device will then dynamically grow or shrink as required.
+
+> **Tip:** When configuring zram, the size of the zram device controls the maximum uncompressed amount of data it can store, not the maximum compressed size. You can configure the zram's size to be equal to or even greater than your system's physical RAM capacity, as long as the compressed size on physical RAM will not exceed your system's physical RAM capacity.
+
+> **Tip:** If the related [zswap](https://wiki.archlinux.org/title/Zswap) kernel feature remains enabled, it will prevent zram from being used effectively. This is because zswap functions as a swap cache in front of zram, intercepting and compressing evicted memory pages before they can reach zram. Despite the output of [zramctl(8)](https://man.archlinux.org/man/zramctl.8), most of zswap is unused in this circumstance. Therefore, it's recommended to permanently [disable zswap](https://wiki.archlinux.org/title/Zswap#Toggling_zswap) using the kernel parameter or sysfs setting before starting.
+
+> **Tip:** Hibernating to swap on zram is not supported, even when zram is configured with a backing device on permanent storage. logind will protect against trying to hibernate to a swap space on zram.
+
+### 4.1. Creating `zram` device
+
+Contemporary kernels allocate one compression stream per CPU core within a single zram device, so multiple devices per core are not needed [kernel.org](https://www.kernel.org/doc/html/v5.4/admin-guide/blockdev/zram.html#:~:text=Regardless%20the%20value%20passed%20to,has%20only%201%20CPU%20online). The old practice of “one zram per CPU core” applied only to kernels before ~3.15​​ [wiki.gentoo.org](https://wiki.gentoo.org/wiki/Zram#:~:text=Prior%20to%20kernel%203,15).
+
+[zram-generator](https://archlinux.org/packages/?name=zram-generator) provides systemd-zram-setup@zramN.service units to automatically initialize zram devices without users needing to [enable/start](https://wiki.archlinux.org/title/Enable/start) the template or its instances. See [zram-generator(8)](https://man.archlinux.org/man/zram-generator.8).
+
+To use it, install `zram-generator`, and create `/etc/systemd/zram-generator.conf` with the following:
+
+```ini
+[zram0]
+zram-size = ram * 2
+compression-algorithm = lz4
+swap-priority = 1000
+```
+
+`zram-size` is the size (in `MiB`) of zram device, you can use `ram` to represent the total memory.
+
+`compression-algorithm` specifies the algorithm used to compress in zram device. `cat /sys/block/zram0/comp_algorithm` gives the available compression algorithm (as well as the current one included in brackets). See [zram-generator.conf(5)](https://man.archlinux.org/man/zram-generator.conf.5). The selected algorithm for zram is `lz4`, which offers very fast (de)compression with moderate ratio, and it yields low CPU overhead and latency. By contrast, `zstd` gives a higher compression ratio (saves more memory) but is much slower, so it’s best on low-memory systems or for cold data. Benchmarks show that `zstd` achieves ~3.8–4× compression while `lz4` yields ~2.6–2.7×, but `lz4`’s throughput is several times higher.
+
+* use `zstd` for systems <16GB
+* use `zstd` for <24GB systems with an iGPU (since that will 'steal' system memory)
+* use `lz4` for ≥16GB systems with a discrete GPU
+* use `lz4` for ≥24GB systems with an iGPU
+
+`swap-priority` controls the relative swap priority, a value between -1 and 32767. Higher numbers indicate higher priority.
+If unset, 100 is used. If you have more than one swap file or swap partition you should ensure any disk swap has a lower priority value (0 to 32767) so that zram is used first. This makes zram the preferred swap. The system will use swap areas of higher priority before using swap areas of lower priority. For example, if you have a faster disk and a slower disk, assign a higher priority to the swap area located on the fastest device. Priorities can be assigned in [etc/fstab](https://wiki.archlinux.org/title/Fstab) via the pri parameter:
+
+```ini
+UUID=f9fe0b69-a280-415d-a03a-a32752370dee none swap defaults,pri=100 0 0
+UUID=d7eb6062-01c8-4367-ac1d-3bf1167de8bb none swap defaults,pri=10  0 0
+```
+
+Make sure the related [zswap](https://wiki.archlinux.org/title/Zswap) kernel feature remains disabled, to disable `zswap` permanently on kernels where it is enabled by default, add `zswap.enabled=0` to your [kernel parameters](https://wiki.archlinux.org/title/Kernel_parameters).
+
+```ini
+options root=UUID=0a3407de-014b-458b-b5c1-848e92a327a3 rw zswap.enabled=0
+```
+
+Then run [daemon-reload](https://wiki.archlinux.org/title/Daemon-reload), [start](https://wiki.archlinux.org/title/Start) your configured `systemd-zram-setup@zramN.service` instance (_N_ matching the numerical instance-ID, in the example it is systemd-zram-setup@zram0.service).
+
+```
+# systemctl daemon-reload
+# systemctl restart systemd-zram-setup@zram0.service
+```
+
+### 4.2. Setting `sysctl` swappiness
+
+When memory usage reaches a certain threshold, the kernel starts looking at active memory and seeing what it can free up. File data can be written out to the file system (if changed), unloaded and re-loaded later; other data must be written to swap before it can be unloaded.
+
+The swappiness [sysctl](https://wiki.archlinux.org/title/Sysctl) parameter represents the kernel's preference for writing to swap instead of files. It can have a value between `0` and `200` (max `100` if Linux < 5.8); the default value is `60`. A low value causes the kernel to prefer freeing up open files, a high value causes the kernel to try to use swap space, and a value of `100` means IO cost is assumed to be equal.
+
+To check the current swappiness value:
+
+```sh
+$ sysctl vm.swappiness
+```
+
+* Default (`60`): balanced
+* Higher (`100–200`): more aggressive swapping (use zram sooner)​
+* Lower (`≤60`): defer swap use
+
+Since zram behaves differently than disk swap, we can configure the system's swap to take full potential of the zram advantages. To set the swappiness value permanently, create a [sysctl.d(5)](https://man.archlinux.org/man/sysctl.d.5) configuration file in `/etc/sysctl.d/99-vm-zram-parameters.conf` and add the following:
+
+```ini
+vm.swappiness = 180
+vm.watermark_boost_factor = 0
+vm.watermark_scale_factor = 125
+vm.page-cluster = 0
+```
+
+### 4.3. Checking `zram` as swap status
+
+You can [check the swap status](https://wiki.archlinux.org/title/Swap#Swap_space) of your configured `/dev/zramN` device(s) by reading the [unit status](https://wiki.archlinux.org/title/Unit_status) of your `systemd-zram-setup@zramN.service` instance(s), by using [zramctl(8)](https://man.archlinux.org/man/zramctl.8), or by using [swapon(8)](https://man.archlinux.org/man/swapon.8).
+
+```sh
+$ zramctl
+
+NAME       ALGORITHM DISKSIZE  DATA  COMPR  TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd           32G  1.9G 318.6M 424.9M      16 [SWAP]
+```
+
+* DISKSIZE = 32G: this zram device will store up to 32 GiB of uncompressed data.
+* DATA = 1.9G: currently, 1.9 GiB (uncompressed) of data is being stored in this zram device
+* COMPR = 318.6M: the 1.9 GiB uncompressed data was compressed to 318.6 MiB
+* TOTAL = 424.9M: including metadata, the 1.9 GiB of uncompressed data is using up 424.9 MiB of physical RAM
 
 ---
 <a name="kernel"></a>
