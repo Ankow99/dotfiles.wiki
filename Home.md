@@ -19,7 +19,7 @@ This wiki documents the configurations, optimizations, and customizations applie
 
 ---
 <a name="system-configuration"></a>
-## 1. System Configuration:
+## 1. System Configuration
 
 See: [System Configuration](./system_configuration.md)
 
@@ -31,7 +31,7 @@ See: [System Configuration](./system_configuration.md)
 
 ---
 <a name="user-interface-and-desktop-environment"></a>
-## 2. User Interface and Desktop Environment:
+## 2. User Interface and Desktop Environment
 
 See: [User Interface and Desktop Environment](./ui_desktop_environment.md)
 
@@ -42,7 +42,7 @@ See: [User Interface and Desktop Environment](./ui_desktop_environment.md)
 
 ---
 <a name="gaming-and-performance-optimization"></a>
-## 3. Gaming and Performance Optimization:
+## 3. Gaming and Performance Optimization
 
 See: [Gaming and Performance Optimization](./gaming_performance.md)
 
@@ -56,7 +56,7 @@ See: [Gaming and Performance Optimization](./gaming_performance.md)
 
 ---
 <a name="networking-and-communication"></a>
-## 4. Networking and Communication:
+## 4. Networking and Communication
 
 See: [Networking and Communication](./networking_communication.md)
 
@@ -65,7 +65,7 @@ See: [Networking and Communication](./networking_communication.md)
 
 ---
 <a name="system-services-and-security"></a>
-## 5. System Services and Security:
+## 5. System Services and Security
 
 See: [System Services and Security](./system_services_security.md)
 
@@ -74,7 +74,7 @@ See: [System Services and Security](./system_services_security.md)
 
 ---
 <a name="power-management"></a>
-## 6. Power Management:
+## 6. Power Management
 
 See: [Power Management](./power_management.md)
 
@@ -84,7 +84,7 @@ See: [Power Management](./power_management.md)
 
 ---
 <a name="useful-packages"></a>
-## 7. Useful Packages:
+## 7. Useful Packages
 
 See: [Useful Packages](./useful_packages.md)
 
@@ -96,7 +96,7 @@ See: [Useful Packages](./useful_packages.md)
 
 ---
 <a name="repository-structure"></a>
-## 8. Repository Structure:
+## 8. Repository Structure
 
 | Path                                                | Description                                           |
 |-----------------------------------------------------|-------------------------------------------------------|
@@ -154,7 +154,7 @@ See: [Useful Packages](./useful_packages.md)
 
 ---
 <a name="philosophy"></a>
-## 9. Philosophy:
+## 9. Philosophy
 
 This system configuration adheres to the following principles:
 
