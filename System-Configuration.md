@@ -12,7 +12,7 @@ This section documents the foundational configurations that ensure a stable, per
 
 ---
 <a name="aur-helper-and-makepkg-configuration"></a>
-## 1. AUR helper and makepkg configuration:
+## 1. AUR helper and makepkg configuration
 
 ### 1.1. AUR helper: `yay`
 
@@ -28,11 +28,11 @@ We make sure we have the `base-devel` package group installed.
 # makepkg -si
 ```
 
-### 1.2. Makepkg optimization:
+### 1.2. Makepkg optimization
 
 The `makepkg` build system allows configuration for faster and leaner package builds. These optimizations are particularly beneficial on personal systems where build-time performance is prioritized over extensive debugging or maximum binary optimization.
 
-#### 1.2.1. Parallel compilation:
+#### 1.2.1. Parallel compilation
 
 The [make](https://archlinux.org/packages/?name=make) build system uses the MAKEFLAGS environment variable to specify additional options for make. The variable can also be set in the `/etc/makepkg.conf` file.
 
@@ -42,7 +42,7 @@ Users with multi-core/multi-processor systems can specify the number of jobs to 
 MAKEFLAGS="--jobs=$(nproc)"
 ```
 
-#### 1.2.2. Disable debug packages and LTO:
+#### 1.2.2. Disable debug packages and LTO
 
 [Commit 90bf367e](https://gitlab.archlinux.org/archlinux/packaging/packages/pacman/-/commit/90bf367e61b4f77f8351d0412be3d0c4ddadb85a) included in [pacman 6.0.2-9 from Feburary 2024](https://gitlab.archlinux.org/archlinux/packaging/packages/pacman/-/blob/6.0.2-9/makepkg.conf?ref_type=tags) enabled the debug and lto options by default.
 
@@ -58,17 +58,17 @@ OPTIONS=(...!debug !lto...).
 
 ---
 <a name="package-manager-configuration"></a>
-## 2. Package manager configuration:
+## 2. Package manager configuration
 
-### 2.1. Pacman utilities:
+### 2.1. Pacman utilities
 
 The `pacman-contrib` package provides a collection of supplementary tools and scripts that enhance the functionality of `pacman`, Arch Linux's package manager. These utilities assist in tasks such as cache management, configuration file handling, repository analysis, and more.
 
-### 2.2. Downgrading packages:
+### 2.2. Downgrading packages
 
 The `downgrade`<sup>AUR</sup> package is a bash script to downgrade one (or multiple) packages by using the pacman cache or the [Arch Linux Archive](https://wiki.archlinux.org/title/Arch_Linux_Archive).
 
-### 2.3. Parallel downloads:
+### 2.3. Parallel downloads
 
 Since [pacman 7.0.0.r6.gc685ae6-2](https://gitlab.archlinux.org/archlinux/packaging/packages/pacman/-/commit/e151844c10fab9f8ea070f9cb24a63675298303c) the number of packages being downloaded in parallel (at the same time) is set with `ParallelDownloads` under `[options]` in `/etc/pacman.conf` to default value `5`. If the option is unset, packages will be downloaded sequentially.
 
@@ -77,7 +77,7 @@ Since [pacman 7.0.0.r6.gc685ae6-2](https://gitlab.archlinux.org/archlinux/packag
 ParallelDownloads = 5
 ```
 
-### 2.4. Enabling the multilib repository:
+### 2.4. Enabling the multilib repository
 
 The multilib repository provides 32-bit libraries, which are necessary for running certain applications like Steam and Wine on a 64-bit Arch Linux system. By default, this repository is disabled. To enable the multilib repository uncomment the following lines in `/etc/pacman.conf`:
 
@@ -88,7 +88,7 @@ Include = /etc/pacman.d/mirrorlist
 
 ---
 <a name="cache-hooks"></a>
-## 3. Cache hooks:
+## 3. Cache hooks
 
 Pacman stores its downloaded packages in `/var/cache/pacman/pkg/` and does not remove the old or uninstalled versions automatically. This has some advantages:
 
@@ -118,13 +118,13 @@ See `paccache -h` for more options.
 
 > **Tip:** You can create a [hook](https://wiki.archlinux.org/title/Pacman#Hooks) to run this automatically after every pacman transaction, alternatively, install [paccache-hook<sup>AUR</sup>](https://aur.archlinux.org/packages/paccache-hook/) and [yaycache-hook<sup>AUR</sup>](https://aur.archlinux.org/packages/yaycache-hook/).
 
-### 3.1. Pacman cache hook:
+### 3.1. Pacman cache hook
 
 The `paccache-hook`<sup>AUR</sup> package provides a configurable pacman hook that automatically cleans the package cache after transactions. It utilizes the `paccache` utility from `pacman-contrib` to remove old package versions, helping to conserve disk space.
 
 The configuration is stored in `/etc/paccache-hook.conf`.
 
-### 3.2. AUR helper (`yay`) cache hook:
+### 3.2. AUR helper (`yay`) cache hook
 
 For users of the `yay` AUR helper, `yaycache-hook`<sup>AUR</sup> offers similar functionality, automatically cleaning the `yay` cache post-transactions.
 
@@ -132,7 +132,7 @@ The configuration is stored in `/etc/yaycache-hook.conf`.
 
 ---
 <a name="kernel-boot-parameters"></a>
-## 4. Additional kernel installation and boot parameters:
+## 4. Additional kernel installation and boot parameters
 
 
 
