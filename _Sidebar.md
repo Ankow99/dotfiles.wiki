@@ -8,23 +8,25 @@
 <details>
 <summary>1. System Configuration</summary>
 
-&nbsp;&nbsp;&nbsp;&nbsp;1.1. [AUR helper and makepkg configuration](system_configuration.md#aur-helper-and-makepkg-configuration)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. [AUR helper: yay](system_configuration.md#aur-helper-yay)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. [Makepkg optimization](system_configuration.md#makepkg-optimization)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2.1. [Parallel compilation](system_configuration.md#parallel-compilation)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2.2. [Disable debug packages and LTO](system_configuration.md#disable-debug-packages-and-lto)  
+&nbsp;&nbsp;&nbsp;&nbsp;1.1. [AUR helper and makepkg configuration](system_configuration.md#aur-helper-makepkg)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. [AUR helper: yay](system_configuration.md#11-aur-helper-yay)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. [Makepkg optimization](system_configuration.md#12-makepkg-optimization)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2.1. [Parallel compilation](system_configuration.md#121-parallel-compilation)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2.2. [Disable debug packages and LTO](system_configuration.md#122-disable-debug-packages-and-lto)  
 
-&nbsp;&nbsp;&nbsp;&nbsp;1.2. [Package manager configuration](system_configuration.md#package-manager-configuration)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. [Pacman utilities](system_configuration.md#pacman-utilities)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. [Downgrading packages](system_configuration.md#downgrading-packages)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. [Parallel downloads](system_configuration.md#parallel-downloads)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. [Enabling the multilib repository](system_configuration.md#enabling-the-multilib-repository)  
+&nbsp;&nbsp;&nbsp;&nbsp;1.2. [Package manager configuration](system_configuration.md#package-manager)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. [Pacman utilities](system_configuration.md#21-pacman-utilities)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. [Downgrading packages](system_configuration.md#22-downgrading-packages)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.3. [Parallel downloads](system_configuration.md#23-parallel-downloads)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.4. [Enabling the multilib repository](system_configuration.md#24-enabling-the-multilib-repository)  
 
 &nbsp;&nbsp;&nbsp;&nbsp;1.3. [Cache hooks](system_configuration.md#cache-hooks)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. [Pacman cache hook](system_configuration.md#pacman-cache-hook)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.2. [AUR helper (yay) cache hook](system_configuration.md#aur-helper-yay-cache-hook)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. [Pacman cache hook](system_configuration.md#31-pacman-cache-hook)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3.2. [AUR helper (yay) cache hook](system_configuration.md#32-aur-helper-yay-cache-hook)  
 
-&nbsp;&nbsp;&nbsp;&nbsp;1.4. [Additional kernel installation and boot parameters](system_configuration.md#additional-kernel-installation-and-boot-parameters)  
+&nbsp;&nbsp;&nbsp;&nbsp;1.4. [RAM compressed block device configuration](system_configuration.md#zram) 
+
+&nbsp;&nbsp;&nbsp;&nbsp;1.5. [Additional kernel installation and boot parameters](system_configuration.md#kernel)  
 
 </details>
 
