@@ -155,7 +155,7 @@ To use it, install `zram-generator`, and create `/etc/systemd/zram-generator.con
 
 ```ini
 [zram0]
-zram-size = ram * 2
+zram-size = min(ram / 2, 16384)
 compression-algorithm = lz4
 swap-priority = 1000
 ```
