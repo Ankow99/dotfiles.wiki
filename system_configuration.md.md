@@ -4,14 +4,15 @@ This section documents the foundational configurations that ensure a stable, per
 
 ## Table of Contents
 
-1. [AUR helper and makepkg configuration](#aur-helper-and-makepkg-configuration)
-2. [Package manager configuration](#package-manager-configuration)
+1. [AUR helper and makepkg configuration](#aur-helper-makepkg)
+2. [Package manager configuration](#package-manager)
 3. [Cache hooks](#cache-hooks)
-4. [Additional kernel installation and boot parameters](#kernel-boot-parameters)
-5. [Shell and prompt configuration]()
+4. [RAM compressed block device configuration](#zram)
+4. [Additional kernel installation](#kernel)
+5. [Shell and prompt configuration](#shell)
 
 ---
-<a name="aur-helper-and-makepkg-configuration"></a>
+<a name="aur-helper-makepkg"></a>
 ## 1. AUR helper and makepkg configuration
 
 ### 1.1. AUR helper: `yay`
@@ -57,7 +58,7 @@ OPTIONS=(...!debug !lto...).
 ```
 
 ---
-<a name="package-manager-configuration"></a>
+<a name="package-manager"></a>
 ## 2. Package manager configuration
 
 ### 2.1. Pacman utilities
@@ -131,8 +132,14 @@ For users of the `yay` AUR helper, `yaycache-hook`<sup>AUR</sup> offers similar 
 The configuration is stored in `/etc/yaycache-hook.conf`.
 
 ---
-<a name="kernel-boot-parameters"></a>
-## 4. Additional kernel installation and boot parameters
+<a name="zram"></a>
+## 4. RAM compressed block device configuration
+
+
+
+---
+<a name="kernel"></a>
+## 5. Additional kernel installation and boot parameters
 
 
 
