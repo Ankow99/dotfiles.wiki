@@ -160,17 +160,18 @@ compression-algorithm = lz4
 swap-priority = 1000
 ```
 
-`zram-size` is the size (in `MiB`) of zram device, you can use `ram` to represent the total memory.
+* `zram-size` is the size (in `MiB`) of zram device, you can use `ram` to represent the total memory.
 
-`compression-algorithm` specifies the algorithm used to compress in zram device. `cat /sys/block/zram0/comp_algorithm` gives the available compression algorithm (as well as the current one included in brackets). See [zram-generator.conf(5)](https://man.archlinux.org/man/zram-generator.conf.5). The selected algorithm for zram is `lz4`, which offers very fast (de)compression with moderate ratio, and it yields low CPU overhead and latency. By contrast, `zstd` gives a higher compression ratio (saves more memory) but is much slower, so it’s best on low-memory systems or for cold data. Benchmarks show that `zstd` achieves ~3.8–4× compression while `lz4` yields ~2.6–2.7×, but `lz4`’s throughput is several times higher.
+* `compression-algorithm` specifies the algorithm used to compress in zram device. `cat /sys/block/zram0/comp_algorithm` gives the available compression algorithm (as well as the current one included in brackets). See [zram-generator.conf(5)](https://man.archlinux.org/man/zram-generator.conf.5). The selected algorithm for zram is `lz4`, which offers very fast (de)compression with moderate ratio, and it yields low CPU overhead and latency. By contrast, `zstd` gives a higher compression ratio (saves more memory) but is much slower, so it’s best on low-memory systems or for cold data. Benchmarks show that `zstd` achieves ~3.8–4× compression while `lz4` yields ~2.6–2.7×, but `lz4`’s throughput is several times higher.
 
-* use `zstd` for systems <16GB
-* use `zstd` for <24GB systems with an iGPU (since that will 'steal' system memory)
-* use `lz4` for ≥16GB systems with a discrete GPU
-* use `lz4` for ≥24GB systems with an iGPU
+| Compression Algorithm | System RAM & GPU Type                                     |
+|-----------------------|-----------------------------------------------------------|
+| `zstd` |  for systems <16GB                                                       |
+| `zstd` |  for <24GB systems with an iGPU (since that will 'steal' system memory)  |
+| `lz4`  |  for ≥16GB systems with a discrete GPU                                   |
+| `lz4`  |  for ≥24GB systems with an iGPU                                          |
 
-`swap-priority` controls the relative swap priority, a value between -1 and 32767. Higher numbers indicate higher priority.
-If unset, 100 is used. If you have more than one swap file or swap partition you should ensure any disk swap has a lower priority value (0 to 32767) so that zram is used first. This makes zram the preferred swap. The system will use swap areas of higher priority before using swap areas of lower priority. For example, if you have a faster disk and a slower disk, assign a higher priority to the swap area located on the fastest device. Priorities can be assigned in [etc/fstab](https://wiki.archlinux.org/title/Fstab) via the `pri` parameter:
+* `swap-priority` controls the relative swap priority, a value between -1 and 32767. Higher numbers indicate higher priority. If unset, 100 is used, see [zram-generator.conf(5)](https://man.archlinux.org/man/zram-generator.conf.5). If you have more than one swap file or swap partition you should ensure any disk swap has a lower priority value (0 to 32767) so that zram is used first. This makes zram the preferred swap. The system will use swap areas of higher priority before using swap areas of lower priority. For example, if you have a faster disk and a slower disk, assign a higher priority to the swap area located on the fastest device. Priorities can be assigned in [etc/fstab](https://wiki.archlinux.org/title/Fstab) via the `pri` parameter:
 
 ```ini
 UUID=f9fe0b69-a280-415d-a03a-a32752370dee none swap defaults,pri=100 0 0
@@ -194,7 +195,7 @@ Then run [daemon-reload](https://wiki.archlinux.org/title/Daemon-reload), [start
 
 When memory usage reaches a certain threshold, the kernel starts looking at active memory and seeing what it can free up. File data can be written out to the file system (if changed), unloaded and re-loaded later; other data must be written to swap before it can be unloaded.
 
-The swappiness [sysctl](https://wiki.archlinux.org/title/Sysctl) parameter represents the kernel's preference for writing to swap instead of files. It can have a value between `0` and `200` (max `100` if Linux < 5.8); the default value is `60`. A low value causes the kernel to prefer freeing up open files, a high value causes the kernel to try to use swap space, and a value of `100` means IO cost is assumed to be equal.
+The swappiness [sysctl](https://wiki.archlinux.org/title/Sysctl) parameter represents the kernel's preference for writing to swap instead of files. It can have a value between 0 and 200 (max 100 if Linux < 5.8); the default value is 60. A low value causes the kernel to prefer freeing up open files, a high value causes the kernel to try to use swap space, and a value of 100 means IO cost is assumed to be equal.
 
 To check the current swappiness value:
 
@@ -202,9 +203,9 @@ To check the current swappiness value:
 $ sysctl vm.swappiness
 ```
 
-* Default (`60`): balanced
-* Higher (`100–200`): more aggressive swapping (use zram sooner)​
-* Lower (`≤60`): defer swap use
+* Default (60): balanced
+* Higher (100–200): more aggressive swapping (use zram sooner)​
+* Lower (≤60): defer swap use
 
 Since zram behaves differently than disk swap, we can configure the system's swap to take full potential of the zram advantages. To set the swappiness value permanently, create a [sysctl.d(5)](https://man.archlinux.org/man/sysctl.d.5) configuration file in `/etc/sysctl.d/99-vm-zram-parameters.conf` and add the following:
 
@@ -214,6 +215,8 @@ vm.watermark_boost_factor = 0
 vm.watermark_scale_factor = 125
 vm.page-cluster = 0
 ```
+
+On a system with a hard drive, random I/O against the in-memory device would be orders of magnitude faster than I/O against the filesystem, so swappiness should be ~200. Even on a system with a fast SSD, a high swappiness value may be ideal.
 
 ### 4.3. Checking `zram` as swap status
 
