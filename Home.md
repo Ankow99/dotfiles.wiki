@@ -109,7 +109,8 @@ See: [Useful Packages](./useful_packages.md)
 | `~/.config/gtk-2.0/`                                | GTK 2.0 theme and settings directory                  |
 | `~/.config/gtk-3.0/`                                | GTK 3.0 theme and settings directory                  |
 | `~/.config/gtk-4.0/`                                | GTK 4.0 theme and settings directory                  |
-| `~/.config/neofetch/config.conf`                    | Neofetch customized system info display               |
+| `~/.config/fastfetch/config.conf`                   | Fastfetch customized system info display (256 color)  |
+| `~/.config/fastfetch/config-simple.conf`            | Fastfetch customized system info display (TTY)        |
 | `~/.config/nvim/`                                   | Neovim configuration using NVChad                     |
 | `~/.config/MangoHud/MangoHud.conf`                  | MangoHud main configuration file                      |
 | `~/.config/MangoHud/presets.conf`                   | MangoHud presets for performance overlays             |
