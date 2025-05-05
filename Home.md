@@ -61,8 +61,9 @@ See: [Gaming and Performance Optimization](./gaming_performance.md)
 
 See: [Networking and Communication](./networking_communication.md)
 
+- SSH configuration: `openssh`
+- VPN: `zerotier-one`
 - Communication: `discord`, update-skip override in `settings.json`
-- VPN: `zerotier-one`, systemd service configuration
 
 ---
 <a name="system-services-and-security"></a>
