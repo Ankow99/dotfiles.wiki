@@ -28,7 +28,7 @@ See: [System Configuration](./system_configuration.md)
 - Cache hooks: `paccache-hook`, `yaycache-hook`
 - Compressed RAM block device configuration: `zram-generator`
 - Additional kernel installation: `linux-zen`, `linux-cachyos`
-- Shell and prompt configuration: `zsh`, `bash`, `.p10k.zsh`
+- Shell and prompt configuration: `zsh`, `bash`, `powerlevel10k`
 
 ---
 <a name="user-interface-and-desktop-environment"></a>
@@ -36,7 +36,7 @@ See: [System Configuration](./system_configuration.md)
 
 See: [User Interface and Desktop Environment](./ui_desktop_environment.md)
 
-- System info: `neofetch`
+- System info: `fastfetch`
 - Editor setup: `neovim` with NVChad, Wayland fix, environment variable config
 - RGB and peripheral control: `openrazer-daemon`, `polychromatic`
 - Wayland/Electron/Brave Ozone compatibility flags
